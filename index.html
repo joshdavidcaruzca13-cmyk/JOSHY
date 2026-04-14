@@ -1,0 +1,419 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+/* BODY */
+body{
+background:radial-gradient(circle at bottom,#020617,#000);
+color:#fff;
+overflow-x:hidden;
+min-height:100vh;
+transition:.5s;
+}
+
+body.day{
+background:linear-gradient(#87ceeb,#e0f7ff);
+color:#111;
+}
+
+/* STARS */
+body::before{
+content:'';
+position:fixed;
+width:300%;
+height:300%;
+background-image:
+radial-gradient(2px 2px at 20% 30%,white,transparent),
+radial-gradient(2px 2px at 70% 80%,white,transparent),
+radial-gradient(1px 1px at 50% 50%,white,transparent);
+animation:stars 60s linear infinite;
+z-index:-3;
+}
+@keyframes stars{
+to{transform:translate(-600px,-600px)}
+}
+
+/* GALAXY */
+.galaxy{
+position:fixed;
+top:50%;
+left:50%;
+width:600px;
+height:600px;
+transform:translate(-50%,-50%);
+background:
+conic-gradient(from 0deg, rgba(167,139,250,.3), transparent 40%, rgba(96,165,250,.3), transparent 80%);
+border-radius:50%;
+filter:blur(60px);
+animation:spin 60s linear infinite;
+z-index:-2;
+}
+@keyframes spin{
+to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+/* PLANET */
+.orbit{
+position:fixed;
+top:10%;
+right:10%;
+width:300px;height:300px;
+animation:rotate 20s linear infinite;
+z-index:-1;
+}
+.planet{
+width:40px;height:40px;
+background:radial-gradient(circle,#60a5fa,#1e3a8a);
+border-radius:50%;
+position:absolute;
+top:0;left:50%;
+transform:translateX(-50%);
+box-shadow:0 0 20px #60a5fa;
+}
+@keyframes rotate{
+to{transform:rotate(360deg)}
+}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;padding:25px 50px}
+.logo{font-size:28px;color:#60a5fa;font-weight:bold}
+.toggle{cursor:pointer;background:#60a5fa;padding:8px 15px;border-radius:20px;color:#000}
+
+/* HERO */
+.hero{display:flex;justify-content:space-between;padding:60px}
+.hero h1{
+font-size:60px;
+background:linear-gradient(90deg,#60a5fa,#a78bfa);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{margin:15px 0}
+
+/* BUTTON */
+.btn{
+padding:10px 20px;
+background:#60a5fa;
+border-radius:20px;
+color:#fff;
+text-decoration:none;
+transition:.3s;
+cursor:pointer;
+}
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #60a5fa;
+}
+
+/* FLIP ID CARD */
+.flip-card{
+width:200px;
+height:200px;
+perspective:1000px;
+cursor:pointer;
+margin:0 auto;
+}
+
+.flip-inner{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:transform 0.8s;
+}
+
+.flip-card.flipped .flip-inner{
+transform:rotateY(180deg);
+}
+
+.flip-front, .flip-back{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:50%;
+overflow:hidden;
+backface-visibility:hidden;
+border:3px solid #60a5fa;
+box-shadow:0 0 25px #60a5fa;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.flip-front img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.flip-back{
+background:rgba(0,0,0,0.8);
+transform:rotateY(180deg);
+flex-direction:column;
+padding:15px;
+text-align:center;
+font-size:14px;
+}
+
+/* SECTION */
+.section{padding:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+
+.card{
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:15px;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 25px rgba(96,165,250,.5);
+}
+
+/* HOBBY */
+.hobby-images{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:10px;
+}
+.hobby-images img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* ACHIEVEMENT */
+.achievement-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.achievement-img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* CONTACT */
+.contact-box{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:10px;
+}
+
+.contact-link{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px 15px;
+border-radius:10px;
+background:rgba(255,255,255,.05);
+text-decoration:none;
+color:#fff;
+transition:.3s;
+}
+
+.contact-link:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px #60a5fa;
+background:rgba(96,165,250,.15);
+}
+
+.contact-icon{
+font-size:20px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);opacity:1}
+50%{transform:scale(1.2);opacity:.7}
+100%{transform:scale(1);opacity:1}
+}
+
+/* CURSOR */
+.cursor{
+position:fixed;
+width:20px;height:20px;
+background:#60a5fa;
+border-radius:50%;
+pointer-events:none;
+box-shadow:0 0 20px #60a5fa,0 0 40px #60a5fa;
+z-index:999;
+}
+
+footer{text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+
+<div class="galaxy"></div>
+<div class="orbit"><div class="planet"></div></div>
+<div class="cursor" id="cursor"></div>
+
+<nav>
+<div class="logo">MY PROFILE</div>
+<div class="toggle" onclick="toggleMode()">🌙 / ☀️</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1 id="title" data-text="My Story. My Journey.">My Story. My Journey.</h1>
+<p>Discover who I am and what I love.</p>
+
+<a class="btn" onclick="toggleSection('about')">PROFILE</a>
+<a class="btn" onclick="toggleSection('contact')">CONTACT</a>
+</div>
+
+<div style="text-align:center">
+
+<div class="flip-card" onclick="flipCard(this)">
+  <div class="flip-inner">
+
+    <div class="flip-front">
+      <img src="profile.jpg" alt="Profile">
+    </div>
+
+    <div class="flip-back">
+      <h3>STUDENT ID</h3>
+      <p><b>ID Number:</b> 1360968</p>
+      <p><b>Name:</b> Josh David Caruzca</p>
+      <p><b>Course:</b> BIT-CT</p>
+      <p><b>University:</b> CTU</p>
+    </div>
+
+  </div>
+</div>
+
+<p>Josh David Caruzca</p>
+</div>
+</section>
+
+<section id="about" class="section" style="display:none">
+<div class="grid">
+
+<div class="card">
+<h3>Personal</h3>
+<p>Hi! I’m Josh David Caruzca, 20 years old and I live in Apas, Middle Nivel Hills. I was born on September 26, 2005. I am a simple student who enjoys learning new things and improving myself little by little every day. I also love riding motorcycles and bicycles, especially going fast because it gives me an exciting and free feeling. I once got into a crash that dislocated my shoulder and injured my body, but I still enjoy riding—just more careful now and always thinking about my safety.</p>
+</div>
+
+<div class="card">
+<h3>Hobbies</h3>
+<p>Mobile Legends, Bicycle, Dota, Chess, Motorcycle riding</p>
+<div class="hobby-images">
+<img src="motorcycle1.jpg">
+<img src="motorcycle2.jpg">
+<img src="motorcycle3.jpg">
+</div>
+</div>
+
+<div class="card">
+<h3>Achievements</h3>
+<div class="achievement-content">
+<p>
+G1–6: High Honors<br>
+G7: Top 32<br>
+G8–10: Perfect Attendance<br>
+G11–12: With Honors, Top 1
+</p>
+<img src="achievement.jpg" class="achievement-img">
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="contact" class="section" style="display:none">
+<div class="card">
+<h3>Contact Me</h3>
+
+<div class="contact-box">
+
+<a href="tel:+639564264960" class="contact-link">
+<span class="contact-icon">📞</span>
+<span>Call Me: 0956 426 4960</span>
+</a>
+
+<a href="mailto:joshdavidcaruzca13@gmail.com" class="contact-link">
+<span class="contact-icon">✉️</span>
+<span>Email Me: joshdavidcaruzca13@gmail.com</span>
+</a>
+
+<a href="https://www.facebook.com/joshmekay15/" target="_blank" class="contact-link">
+<span class="contact-icon">📘</span>
+<span>Visit My Facebook</span>
+</a>
+
+</div>
+
+</div>
+</section>
+
+<footer>© 2026 Josh David Caruzca</footer>
+
+<script>
+function toggleMode(){
+document.body.classList.toggle("day");
+}
+
+function toggleSection(id){
+let section = document.getElementById(id);
+section.style.display = (section.style.display === "block") ? "none" : "block";
+section.scrollIntoView({behavior:"smooth"});
+}
+
+function flipCard(card){
+card.classList.toggle("flipped");
+}
+
+/* CURSOR */
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* HACKER DECRYPT EFFECT */
+const chars = "$%#@*&!ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+const title = document.getElementById("title");
+const originalText = title.dataset.text;
+
+function scrambleText(element, text){
+let iterations = 0;
+
+const interval = setInterval(() => {
+element.innerText = text
+.split("")
+.map((letter, index) => {
+if(index < iterations) return text[index];
+return chars[Math.floor(Math.random() * chars.length)];
+})
+.join("");
+
+if(iterations >= text.length){
+clearInterval(interval);
+}
+
+iterations += 1 / 2;
+}, 40);
+}
+
+/* RUN ON LOAD */
+window.addEventListener("load", () => {
+scrambleText(title, originalText);
+});
+</script>
+
+</body>
+</html>
